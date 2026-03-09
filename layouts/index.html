@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ .Site.Title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --indigo: #202231;
+        --grey: #8d99ae;
+        --offwhite: #edf2f4;
+        --red: #ef233c;
+        --darkred: #d90429;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: "Google Sans", system-ui, sans-serif;
+        background: var(--indigo);
+        color: var(--offwhite);
+        font-size: 1.4rem;
+      }
+
+      main {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: 4rem 1.5rem;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+      }
+      h2 {
+        font-size: 1.5rem;
+        margin: 2.5rem 0 0.75rem;
+        color: var(--red);
+      }
+      p {
+        line-height: 1.6;
+        color: var(--grey);
+        font-size: 1.25rem;
+      }
+      hr {
+        border: none;
+        border-top: 1px solid var(--grey);
+        margin: 2rem 0;
+        opacity: 0.2;
+      }
+
+      ul {
+        list-style: none;
+        padding: 0;
+      }
+      li {
+        margin-bottom: 0.4rem;
+        color: var(--grey);
+        font-size: 1.1rem;
+      }
+
+      a {
+        color: var(--red);
+        text-decoration: none;
+      }
+      a:hover {
+        color: var(--darkred);
+        text-decoration: underline;
+      }
+
+      strong {
+        color: var(--offwhite);
+        font-weight: 700;
+      }
+
+      .project {
+        margin-bottom: 1.5rem;
+      }
+
+      .project-name {
+        color: var(--offwhite);
+        font-weight: 600;
+        font-size: 1.1rem;
+      }
+
+      .project-name:hover {
+        color: var(--grey);
+      }
+
+      .project-desc {
+        color: var(--grey);
+        font-size: 1rem;
+        margin-top: 0.2rem;
+        line-height: 1.6;
+      }
+
+      .project-note {
+        font-size: 0.95rem;
+        color: var(--grey);
+        font-style: italic;
+      }
+
+      .contact-link {
+        color: var(--offwhite);
+      }
+      .contact-link:hover {
+        color: var(--grey);
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>{{ .Title }}</h1>
+      <hr />
+      <h2>About</h2>
+      <p>{{ .Params.bio | safeHTML }}</p>
+      <hr />
+      <h2>Projects</h2>
+      {{ range .Params.projects }}
+      <div class="project">
+        <a href="{{ .url }}" class="project-name">{{ .name }}</a>
+        <p class="project-desc">{{ .desc }}</p>
+      </div>
+      {{ end }}
+      <p class="project-note">Note: More projects on GitHub</p>
+      <hr />
+
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="{{ .Params.github }}" class="contact-link">GitHub</a></li>
+        <li>
+          <a href="{{ .Params.linkedin }}" class="contact-link">LinkedIn</a>
+        </li>
+        <li>
+          <a href="mailto:{{ .Params.email }}" class="contact-link">Email</a>
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
